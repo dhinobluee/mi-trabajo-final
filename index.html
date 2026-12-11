@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intranet Estudiante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js" onload="refreshIcons()"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090d16;
+      color: #e2e8f0;
+    }
+    .card-dark {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #0b3ec4 0%, #1557e8 55%, #1d63ed 100%);
+    }
+    .hero-metric {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+    .hero-metric:hover {
+      background-color: rgba(255, 255, 255, 0.13);
+    }
+    .sidebar-item.active {
+      background-color: #1d63ed;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .sidebar-item:not(.active):hover {
+      background-color: #161f33;
+      color: #f8fafc;
+    }
+    .login-landscape {
+      background: radial-gradient(circle at 72% 58%, rgba(29, 99, 237, 0.18), transparent 45%),
+                  linear-gradient(180deg, #050b12 0%, #0b1929 65%, #07121c 100%);
+    }
+    .modal-backdrop {
+      background-color: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="login-screen" style="display: flex;" class="fixed inset-0 z-50 bg-[#090d16] overflow-y-auto">
+    <div class="hidden lg:flex lg:w-7/12 xl:w-8/12 login-landscape relative flex-col justify-between p-10 overflow-hidden border-r border-slate-800/80">
+      <img src="fondo-login.jpg" alt="Fondo inicio de sesión" onerror="this.style.display='none'"
+        class="absolute inset-0 w-full h-full object-cover z-0" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#050b12]/80 via-[#050b12]/35 to-[#050b12]/60 z-0 pointer-events-none"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full overflow-hidden bg-blue-600/20 border border-blue-400/40 flex items-center justify-center shrink-0">
+          <img src="logo.png" alt="Logo" class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display: none;" class="w-full h-full items-center justify-center text-blue-400">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+        </div>
+        <div>
+          <p class="text-[11px] text-slate-300 tracking-[0.25em] uppercase">Intranet</p>
+          <h1 class="text-2xl font-extrabold text-white tracking-tight leading-none mt-0.5">Estudiante</h1>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-lg my-auto">
+        <p class="text-xs text-blue-300 uppercase tracking-[0.2em] font-semibold mb-3">Estás en casa</p>
+        <h2 class="text-4xl xl:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow">
+          Gestiona tu vida académica en un solo lugar.
+        </h2>
+        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+          Consulta tu historial de notas, avance curricular, horarios, pagos y deudas desde cualquier dispositivo.
+        </p>
+      </div>
+
+      <div class="relative z-10 text-xs text-slate-400 flex items-center gap-2">
+        <span class="w-6 h-px bg-slate-500"></span>
+        <span>Huánuco, la ciudad del mejor clima del mundo</span>
+      </div>
+    </div>
+
+    <div class="w-full lg:w-5/12 xl:w-4/12 bg-[#0d1320] flex flex-col justify-center p-6 sm:p-10 min-h-screen">
+      <div class="w-full max-w-sm mx-auto">
+        <div class="flex lg:hidden items-center gap-3 mb-8">
+          <div class="w-10 h-10 rounded-full overflow-hidden bg-blue-600/20 border border-blue-500/40 flex items-center justify-center shrink-0">
+            <img src="logo.png" alt="Logo" class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display: none;" class="w-full h-full items-center justify-center text-blue-400">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div>
+            <div class="font-bold text-base tracking-wide text-white leading-none">INTRANET</div>
+            <div class="text-[11px] text-slate-400 tracking-widest uppercase mt-1">ESTUDIANTE</div>
+          </div>
+        </div>
+
+        <p class="text-[11px] font-semibold tracking-[0.2em] text-emerald-400 uppercase mb-2">Buenos días</p>
+        <h2 class="text-2xl font-bold text-white">Iniciar Sesión</h2>
+        <p class="text-xs text-slate-400 mt-1.5 mb-7">
+          Accede con tu código universitario para gestionar tu vida académica.
+        </p>
+
+        <div class="space-y-4">
+          <div>
+            <label for="login-user" class="block text-[11px] font-semibold tracking-wider text-slate-400 uppercase mb-1.5">
+              Código Universitario
+            </label>
+            <input type="text" id="login-user" placeholder="2024130026" value="2024130026"
+              onkeydown="if (event.key === 'Enter') iniciarSesion();"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#090d16] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#1d63ed]" />
+          </div>
+
+          <div>
+            <label for="login-pass" class="block text-[11px] font-semibold tracking-wider text-slate-400 uppercase mb-1.5">
+              Contraseña
+            </label>
+            <div class="relative">
+              <input type="password" id="login-pass" placeholder="Ingrese su contraseña" value="123456"
+                onkeydown="if (event.key === 'Enter') iniciarSesion();"
+                class="w-full pl-3.5 pr-10 py-2.5 rounded-lg bg-[#090d16] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#1d63ed]" />
+              <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 px-3 text-slate-400 hover:text-white">
+                <i id="pass-eye" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <p id="login-error" style="display: none;" class="text-xs text-rose-400">
+            Código universitario o contraseña incorrectos.
+          </p>
+
+          <button type="button" onclick="iniciarSesion()"
+            class="w-full py-2.5 px-4 bg-[#1d63ed] hover:bg-blue-600 text-white font-semibold text-sm rounded-lg transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Iniciar Sesión</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-800/80 text-center">
+          <p class="text-[11px] text-slate-500">Portal del Estudiante • 2026</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-shell" style="display: none;" class="flex-1 min-h-screen">
+    <div id="mobile-overlay" onclick="toggleSidebar()" style="display: none;" class="fixed inset-0 bg-black/70 z-30 lg:hidden"></div>
+
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-[#0d1320] border-r border-slate-800/80 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/80 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full overflow-hidden bg-blue-600/20 border border-blue-500/40 flex items-center justify-center shrink-0">
+            <img src="logo.png" alt="Logo" class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display: none;" class="w-full h-full items-center justify-center text-blue-400">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white tracking-wider leading-none">INTRANET</div>
+            <div class="text-[10px] text-slate-400 tracking-widest mt-1">ESTUDIANTE</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5 text-xs">
+        <div class="space-y-1">
+          <button type="button" onclick="navigate('inicio')" data-view="inicio" class="sidebar-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 transition"><i data-lucide="home" class="w-4 h-4"></i><span>Inicio</span></button>
+          <button type="button" onclick="navigate('datos')" data-view="datos" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 transition"><i data-lucide="user" class="w-4 h-4"></i><span>Datos Personales</span></button>
+        </div>
+
+        <div>
+          <div class="px-3 mb-2 text-[10px] font-semibold tracking-wider text-purple-400 uppercase flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Académico</div>
+          <div class="space-y-1">
+            <button type="button" onclick="navigate('notas')" data-view="notas" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-purple-400"></i><span>Historial de Notas</span></button>
+            <button type="button" onclick="navigate('avance')" data-view="avance" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="pie-chart" class="w-4 h-4 text-purple-400"></i><span>Avance Curricular</span></button>
+            <button type="button" onclick="navigate('horario')" data-view="horario" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="calendar" class="w-4 h-4 text-purple-400"></i><span>Horario</span></button>
+            <button type="button" onclick="navigate('inscripciones')" data-view="inscripciones" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="clipboard-list" class="w-4 h-4 text-purple-400"></i><span>Inscripciones</span></button>
+            <button type="button" onclick="navigate('verano')" data-view="verano" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="sun" class="w-4 h-4 text-purple-400"></i><span>Curso de Verano</span></button>
+            <button type="button" onclick="navigate('subsanacion')" data-view="subsanacion" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="repeat" class="w-4 h-4 text-purple-400"></i><span>Subsanación</span></button>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 mb-2 text-[10px] font-semibold tracking-wider text-amber-400 uppercase flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Financiero</div>
+          <div class="space-y-1">
+            <button type="button" onclick="navigate('pagos')" data-view="pagos" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="credit-card" class="w-4 h-4 text-amber-400"></i><span>Pagos</span></button>
+            <button type="button" onclick="navigate('deudas')" data-view="deudas" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="receipt" class="w-4 h-4 text-amber-400"></i><span>Deudas</span></button>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 mb-2 text-[10px] font-semibold tracking-wider text-teal-400 uppercase flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span> Bienestar</div>
+          <div class="space-y-1">
+            <button type="button" onclick="navigate('tutoria')" data-view="tutoria" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="users" class="w-4 h-4 text-teal-400"></i><span>Asesoría / Tutoría</span></button>
+            <button type="button" onclick="navigate('comedor')" data-view="comedor" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="utensils" class="w-4 h-4 text-teal-400"></i><span>Comedor Universitario</span></button>
+            <button type="button" onclick="navigate('saludable')" data-view="saludable" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="heart-pulse" class="w-4 h-4 text-teal-400"></i><span>Universidad Saludable</span></button>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 mb-2 text-[10px] font-semibold tracking-wider text-sky-400 uppercase flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Trámites</div>
+          <div class="space-y-1">
+            <button type="button" onclick="navigate('practicas')" data-view="practicas" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="briefcase" class="w-4 h-4 text-sky-400"></i><span>Prácticas Preprofesionales</span></button>
+            <button type="button" onclick="navigate('variable')" data-view="variable" class="sidebar-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 transition"><i data-lucide="id-card" class="w-4 h-4 text-sky-400"></i><span>Variable Étnica</span></button>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 mb-2 text-[10px] font-semibold tracking-wider text-fuchsia-400 uppercase flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400"></span> Recursos</div>
+          <div class="space-y-1">
+            <button type="button" onclick="navigate('manual')" data-view="manual" class="sidebar-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-300 transition">
+              <span class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4 text-fuchsia-400"></i><span>Manual de Usuario</span></span>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400">PDF</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="p-3 border-t border-slate-800/80 space-y-2">
+        <div class="text-[9px] font-semibold tracking-wider text-slate-500 uppercase px-1">Servicios Externos</div>
+        <a href="https://pagalo.pe" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 hover:bg-emerald-500/15 transition">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="landmark" class="w-4 h-4"></i></div>
+            <div>
+              <div class="text-xs font-semibold text-white leading-tight">Pagos Virtuales</div>
+              <div class="text-[10px] text-emerald-400">pagalo.pe</div>
+            </div>
+          </div>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-emerald-400"></i>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-[#0d1320] border-b border-slate-800/80 px-4 lg:px-6 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-slate-800/70 text-slate-300 hover:text-white"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="navigate('inicio')" title="Notificaciones" class="relative p-2 rounded-lg bg-slate-800/60 text-slate-300 hover:text-white transition">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="topbar-notif-count" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-[10px] font-bold text-white flex items-center justify-center">5</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-3 border-l border-slate-800">
+            <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 overflow-hidden">
+              <img src="foto-perfil.jpg" alt="Perfil" class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div style="display: none;" class="w-full h-full items-center justify-center"><i data-lucide="user" class="w-4 h-4"></i></div>
+            </div>
+            <div class="hidden sm:block text-left">
+              <div id="topbar-name" class="text-xs font-semibold text-white leading-none">ESTUDIANTE</div>
+              <div class="text-[10px] text-slate-400 mt-1">ESTUDIANTE</div>
+            </div>
+            <button type="button" onclick="logout()" title="Cerrar sesión" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800/60 transition"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="flex-1 p-4 lg:p-6 max-w-7xl w-full mx-auto space-y-6"></main>
+
+      <footer class="px-6 py-3 border-t border-slate-800/70 bg-[#0d1320] text-[11px] text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Copyright © 2026 • Intranet Estudiante</span>
+        <span>Portal del Estudiante</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-container" style="display: none;" class="fixed inset-0 z-50 modal-backdrop items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="handleBackdropClick(event)">
+    <div id="modal-box" class="w-full max-w-3xl bg-[#111827] border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden my-auto"></div>
+  </div>
+
+  <div id="lightbox-container" style="display: none;" class="fixed inset-0 z-[60] bg-black/95 flex-col items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="w-full max-w-5xl flex justify-end mb-3">
+      <button type="button" onclick="closeLightbox()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5">
+        <i data-lucide="x" class="w-4 h-4"></i> Cerrar vista ampliada
+      </button>
+    </div>
+    <img id="lightbox-img" src="" alt="Asistencia ampliada" onclick="event.stopPropagation()" class="max-w-full max-h-[82vh] rounded-xl border border-slate-700 object-contain" />
+  </div>
+
+  <script src="datos.js"></script>
+  <script>
+    const DATOS_BASE = {
+      perfil: {
+        nombreCompleto: "ERICK ANGEL GUEVARA NARCIZO",
+        primerNombre: "Erick",
+        codigo: "2024130026",
+        codigoNivelacion: "2024000760",
+        dni: "60733834",
+        carrera: "INGENIERÍA INDUSTRIAL (HUANUCO) / PREGRADO",
+        escuelasDisponibles: [
+          "INGENIERÍA INDUSTRIAL (HUANUCO) / PREGRADO",
+          "INGENIERÍA INDUSTRIAL (HUANUCO) / NIVELACION"
+        ],
+        aniosDisponibles: ["2026", "2025", "2024"],
+        periodoActual: "2026 - II",
+        periodoAnterior: "2026 - I",
+        creditosTotalesCarrera: 220,
+        correo: "2024130026@unheval.pe",
+        correoPersonal: "angelguevaranarcizo@gmail.com",
+        telefono: "989458683",
+        estadoMatricula: "ACTIVO",
+        fechaIngreso: "14 de marzo de 2024",
+        modalidadIngreso: "PRIMEROS PUESTOS",
+        seccion: "HUANUCO",
+        genero: "MASCULINO",
+        estadoCivil: "SOLTERO(A)",
+        fechaNacimiento: "3 de julio de 2006",
+        lugarNacimiento: "HUANUCO / LEONCIO PRADO / RUPA-RUPA",
+        direccion: "PASAJE san pedro 194",
+        distrito: "AMARILIS",
+        provincia: "HUANUCO",
+        colegioProcedencia: "HANS VICTOR LANGEMAK MICHELSEN",
+        anioEgresoColegio: "2021",
+        ubicacionColegio: "HUANUCO, LEONCIO PRADO, JOSE CRESPO Y CASTILLO"
+      },
+      reportes: {
+        inscripcion2026_1: "archivos/reporte-2026-1.pdf",
+        inscripcion2026_2: "archivos/reporte-2026-2.pdf",
+        historialNotas: "archivos/historial-notas.pdf"
+      },
+      cursosDirigidos: [],
+      cursos: [
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / PREGRADO",
+          anio: "2026",
+          periodo: "2026 - II",
+          codigo: "1203",
+          nombre: "IDIOMA INGLÉS",
+          grupo: "02",
+          seccion: "HUANUCO",
+          creditos: 6,
+          nota: null,
+          fecha: "—",
+          modalidad: "REGULAR",
+          docente: "FRANCISCO PAREDES ABIMAEL ADAM",
+          imagenAsistencia: "archivos/asistencia-1203.jpg",
+          silaboPdf: "archivos/silabo-1203.pdf",
+          detalleNotas: [
+            { numero: 1, descripcion: "UNIDAD I: BASIC COMMUNICATION", peso: 1.0, nota: 14.0 },
+            { numero: 2, descripcion: "UNIDAD II: GRAMMAR AND READING", peso: 1.0, nota: 16.0 },
+            { numero: 3, descripcion: "UNIDAD III: LISTENING AND WRITING", peso: 2.0, nota: 14.0 },
+            { numero: 4, descripcion: "UNIDAD IV: ORAL PRESENTATION", peso: 2.0, nota: null }
+          ],
+          horarioCurso: [
+            { dia: "LUNES", aula: "AULA 402", entrada: "19:00", salida: "21:00" },
+            { dia: "JUEVES", aula: "AULA 402", entrada: "17:00", salida: "21:00" }
+          ],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / PREGRADO",
+          anio: "2026",
+          periodo: "2026 - II",
+          codigo: "1101",
+          nombre: "CIENCIAS NATURALES",
+          grupo: "01",
+          seccion: "HUANUCO",
+          creditos: 4,
+          nota: null,
+          fecha: "—",
+          modalidad: "REGULAR",
+          docente: "PERALES FLORES ROBERTO SIXTO",
+          imagenAsistencia: "archivos/asistencia-1101.jpg",
+          silaboPdf: "archivos/silabo-1101.pdf",
+          detalleNotas: [
+            { numero: 1, descripcion: "UNIDAD I: FUNDAMENTOS DE CIENCIAS NATURALES", peso: 1.0, nota: 14.0 },
+            { numero: 2, descripcion: "UNIDAD II: EXAMEN PARCIAL", peso: 1.0, nota: 12.0 },
+            { numero: 3, descripcion: "UNIDAD III: APLICACIONES CIENTÍFICAS", peso: 2.0, nota: 11.0 },
+            { numero: 4, descripcion: "UNIDAD IV: EVALUACIÓN FINAL", peso: 2.0, nota: null }
+          ],
+          horarioCurso: [
+            { dia: "LUNES", aula: "AULA 101", entrada: "08:30", salida: "11:00" },
+            { dia: "MARTES", aula: "AULA 101", entrada: "10:30", salida: "12:00" },
+            { dia: "MIÉRCOLES", aula: "AULA 101", entrada: "15:30", salida: "17:00" },
+            { dia: "VIERNES", aula: "AULA 101", entrada: "10:00", salida: "11:30" }
+          ],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / PREGRADO",
+          anio: "2026",
+          periodo: "2026 - II",
+          codigo: "1102",
+          nombre: "PROGRAMACIÓN I",
+          grupo: "-",
+          seccion: "HUANUCO",
+          creditos: 3,
+          nota: null,
+          fecha: "—",
+          modalidad: "REGULAR",
+          docente: "GARAY ROBLES GERARDO",
+          imagenAsistencia: "archivos/asistencia-1102.jpg",
+          silaboPdf: "archivos/silabo-1102.pdf",
+          detalleNotas: [
+            { numero: 1, descripcion: "UNIDAD I: ALGORITMOS Y LÓGICA", peso: 1.0, nota: 12.0 },
+            { numero: 2, descripcion: "UNIDAD II: ESTRUCTURAS DE CONTROL", peso: 1.0, nota: 12.0 },
+            { numero: 3, descripcion: "UNIDAD III: ARREGLOS Y FUNCIONES", peso: 2.0, nota: 12.0 },
+            { numero: 4, descripcion: "UNIDAD IV: PROYECTO DE PROGRAMACIÓN", peso: 2.0, nota: null }
+          ],
+          horarioCurso: [
+            { dia: "MIÉRCOLES", aula: "LAB. CÓMPUTO 1", entrada: "17:00", salida: "18:00" },
+            { dia: "JUEVES", aula: "LAB. CÓMPUTO 1", entrada: "15:00", salida: "17:00" }
+          ],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / PREGRADO",
+          anio: "2026",
+          periodo: "2026 - II",
+          codigo: "1104",
+          nombre: "MECÁNICA DE LA PARTÍCULA Y CUERPO RÍGIDO",
+          grupo: "01",
+          seccion: "HUANUCO",
+          creditos: 4,
+          nota: null,
+          fecha: "—",
+          modalidad: "REGULAR",
+          docente: "CABRERA ABANTO VICTOR ENRIQUE",
+          imagenAsistencia: "archivos/asistencia-1104.jpg",
+          silaboPdf: "archivos/silabo-1104.pdf",
+          detalleNotas: [
+            { numero: 1, descripcion: "UNIDAD I: CINEMÁTICA DE LA PARTÍCULA", peso: 1.0, nota: 11.0 },
+            { numero: 2, descripcion: "UNIDAD II: DINÁMICA Y LEYES DE NEWTON", peso: 1.0, nota: 12.0 },
+            { numero: 3, descripcion: "UNIDAD III: TRABAJO, ENERGÍA E IMPULSO", peso: 2.0, nota: 14.0 },
+            { numero: 4, descripcion: "UNIDAD IV: MECÁNICA DEL CUERPO RÍGIDO", peso: 2.0, nota: null }
+          ],
+          horarioCurso: [
+            { dia: "MARTES", aula: "AULA 204", entrada: "15:00", salida: "16:30" },
+            { dia: "VIERNES", aula: "AULA 204", entrada: "15:00", salida: "17:00" }
+          ],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / PREGRADO",
+          anio: "2026",
+          periodo: "2026 - I",
+          codigo: "1103",
+          nombre: "INGENIERÍA GRÁFICA",
+          grupo: "01",
+          seccion: "HUANUCO",
+          creditos: 3,
+          nota: 11.0,
+          fecha: "24/07/2026",
+          modalidad: "REGULAR",
+          docente: "GARAY ROBLES GERARDO",
+          imagenAsistencia: "archivos/asistencia-1103.jpg",
+          silaboPdf: "archivos/silabo-1103.pdf",
+          detalleNotas: [
+            { numero: 1, descripcion: "UNIDAD I: INTRODUCCION AL DIBUJO TECNICO", peso: 1.0, nota: 12.0 },
+            { numero: 2, descripcion: "UNIDAD II: MODELADO EN 2 Y 3D CON CAD", peso: 1.0, nota: 11.0 },
+            { numero: 3, descripcion: "UNIDAD III: DISEÑO DE PROTOTIPOS", peso: 2.0, nota: 11.0 },
+            { numero: 4, descripcion: "UNIDAD IV: DOCUMENTACION TECNICA DE PROYECTOS", peso: 2.0, nota: 10.0 }
+          ],
+          horarioCurso: [
+            { dia: "LUNES", aula: "AULA 101", entrada: "17:15", salida: "18:45" },
+            { dia: "MIÉRCOLES", aula: "AULA 101", entrada: "17:15", salida: "18:45" }
+          ],
+          porcentajeInasistencia: "23.53%",
+          asistencias: [
+            { numero: 1, fecha: "27/07/2026", estado: "Presente" },
+            { numero: 2, fecha: "22/07/2026", estado: "Presente" },
+            { numero: 3, fecha: "20/07/2026", estado: "Presente" },
+            { numero: 4, fecha: "15/07/2026", estado: "Presente" },
+            { numero: 5, fecha: "13/07/2026", estado: "Presente" },
+            { numero: 6, fecha: "08/07/2026", estado: "Presente" },
+            { numero: 7, fecha: "06/07/2026", estado: "Presente" },
+            { numero: 8, fecha: "01/07/2026", estado: "Presente" },
+            { numero: 9, fecha: "29/06/2026", estado: "Presente" },
+            { numero: 10, fecha: "24/06/2026", estado: "Ausente" },
+            { numero: 11, fecha: "22/06/2026", estado: "Presente" },
+            { numero: 12, fecha: "17/06/2026", estado: "Presente" },
+            { numero: 13, fecha: "15/06/2026", estado: "Ausente" },
+            { numero: 14, fecha: "10/06/2026", estado: "Presente" },
+            { numero: 15, fecha: "08/06/2026", estado: "Ausente" },
+            { numero: 16, fecha: "03/06/2026", estado: "Presente" },
+            { numero: 17, fecha: "01/06/2026", estado: "Presente" },
+            { numero: 18, fecha: "27/05/2026", estado: "Presente" },
+            { numero: 19, fecha: "25/05/2026", estado: "Ausente" },
+            { numero: 20, fecha: "20/05/2026", estado: "Presente" },
+            { numero: 21, fecha: "18/05/2026", estado: "Presente" },
+            { numero: 22, fecha: "13/05/2026", estado: "Presente" },
+            { numero: 23, fecha: "11/05/2026", estado: "Presente" },
+            { numero: 24, fecha: "06/05/2026", estado: "Presente" },
+            { numero: 25, fecha: "04/05/2026", estado: "Ausente" },
+            { numero: 26, fecha: "29/04/2026", estado: "Ausente" },
+            { numero: 27, fecha: "27/04/2026", estado: "Ausente" },
+            { numero: 28, fecha: "22/04/2026", estado: "Ausente" },
+            { numero: 29, fecha: "20/04/2026", estado: "Presente" },
+            { numero: 30, fecha: "15/04/2026", estado: "Presente" },
+            { numero: 31, fecha: "13/04/2026", estado: "Presente" },
+            { numero: 32, fecha: "08/04/2026", estado: "Presente" },
+            { numero: 33, fecha: "06/04/2026", estado: "Presente" },
+            { numero: 34, fecha: "01/04/2026", estado: "Presente" }
+          ]
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / NIVELACION",
+          anio: "2024",
+          periodo: "2024 - I",
+          codigo: "101",
+          nombre: "MATEMÁTICA Y RESOLUCIÓN DE PROBLEMAS",
+          grupo: "-",
+          seccion: "HUANUCO",
+          creditos: 1.5,
+          nota: 0.0,
+          fecha: "26/03/2024",
+          modalidad: "PROGRAMA DE NIVELACION",
+          docente: "POZO PINO GELACIO",
+          imagenAsistencia: "archivos/asistencia-101.jpg",
+          silaboPdf: "archivos/silabo-101.pdf",
+          detalleNotas: [],
+          horarioCurso: [],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / NIVELACION",
+          anio: "2024",
+          periodo: "2024 - I",
+          codigo: "102",
+          nombre: "COMUNICACIÓN Y CIUDADANÍA",
+          grupo: "-",
+          seccion: "HUANUCO",
+          creditos: 1.5,
+          nota: 0.0,
+          fecha: "—",
+          modalidad: "PROGRAMA DE NIVELACION",
+          docente: "",
+          imagenAsistencia: "archivos/asistencia-102.jpg",
+          silaboPdf: "archivos/silabo-102.pdf",
+          detalleNotas: [],
+          horarioCurso: [],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / NIVELACION",
+          anio: "2024",
+          periodo: "2024 - I",
+          codigo: "103",
+          nombre: "INVESTIGACIÓN",
+          grupo: "-",
+          seccion: "HUANUCO",
+          creditos: 1.5,
+          nota: 4.0,
+          fecha: "27/03/2024",
+          modalidad: "PROGRAMA DE NIVELACION",
+          docente: "VILLAVICENCIO GUARDIA PEDRO GETULIO",
+          imagenAsistencia: "archivos/asistencia-103.jpg",
+          silaboPdf: "archivos/silabo-103.pdf",
+          detalleNotas: [],
+          horarioCurso: [],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / NIVELACION",
+          anio: "2024",
+          periodo: "2024 - I",
+          codigo: "104",
+          nombre: "INNOVACIÓN Y EMPRENDIMIENTO",
+          grupo: "-",
+          seccion: "HUANUCO",
+          creditos: 1.5,
+          nota: 0.0,
+          fecha: "—",
+          modalidad: "PROGRAMA DE NIVELACION",
+          docente: "PASTRANA DIAZ NERIDA DEL CARMEN",
+          imagenAsistencia: "archivos/asistencia-104.jpg",
+          silaboPdf: "archivos/silabo-104.pdf",
+          detalleNotas: [],
+          horarioCurso: [],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        },
+        {
+          escuela: "INGENIERÍA INDUSTRIAL (HUANUCO) / NIVELACION",
+          anio: "2024",
+          periodo: "2024 - I",
+          codigo: "105",
+          nombre: "INTRODUCCIÓN A LA COMPUTACIÓN E INFORMÁTICA",
+          grupo: "-",
+          seccion: "HUANUCO",
+          creditos: 1.5,
+          nota: 0.0,
+          fecha: "27/03/2024",
+          modalidad: "PROGRAMA DE NIVELACION",
+          docente: "PIÑAN GARCIA JHONNY HENRY",
+          imagenAsistencia: "archivos/asistencia-105.jpg",
+          silaboPdf: "archivos/silabo-105.pdf",
+          detalleNotas: [],
+          horarioCurso: [],
+          porcentajeInasistencia: "0.00%",
+          asistencias: []
+        }
+      ],
+      horario: [
+        { dia: "Lunes", hora: "08:30 - 11:00", curso: "CIENCIAS NATURALES", aula: "AULA 101", docente: "PERALES FLORES ROBERTO SIXTO", grupo: "Grupo 01", modalidad: "REGULAR" },
+        { dia: "Lunes", hora: "19:00 - 21:00", curso: "IDIOMA INGLÉS", aula: "AULA 402", docente: "FRANCISCO PAREDES ABIMAEL ADAM", grupo: "Grupo 02", modalidad: "REGULAR" },
+        { dia: "Martes", hora: "10:30 - 12:00", curso: "CIENCIAS NATURALES", aula: "AULA 101", docente: "PERALES FLORES ROBERTO SIXTO", grupo: "Grupo 01", modalidad: "REGULAR" },
+        { dia: "Martes", hora: "15:00 - 16:30", curso: "MECÁNICA DE LA PARTÍCULA Y CUERPO RÍGIDO", aula: "AULA 204", docente: "CABRERA ABANTO VICTOR ENRIQUE", grupo: "Grupo 01", modalidad: "REGULAR" },
+        { dia: "Miércoles", hora: "15:30 - 17:00", curso: "CIENCIAS NATURALES", aula: "AULA 101", docente: "PERALES FLORES ROBERTO SIXTO", grupo: "Grupo 01", modalidad: "REGULAR" },
+        { dia: "Miércoles", hora: "17:00 - 18:00", curso: "PROGRAMACIÓN I", aula: "LAB. CÓMPUTO 1", docente: "GARAY ROBLES GERARDO", grupo: "Grupo -", modalidad: "REGULAR" },
+        { dia: "Jueves", hora: "15:00 - 17:00", curso: "PROGRAMACIÓN I", aula: "LAB. CÓMPUTO 1", docente: "GARAY ROBLES GERARDO", grupo: "Grupo -", modalidad: "REGULAR" },
+        { dia: "Jueves", hora: "17:00 - 21:00", curso: "IDIOMA INGLÉS", aula: "AULA 402", docente: "FRANCISCO PAREDES ABIMAEL ADAM", grupo: "Grupo 02", modalidad: "REGULAR" },
+        { dia: "Viernes", hora: "10:00 - 11:30", curso: "CIENCIAS NATURALES", aula: "AULA 101", docente: "PERALES FLORES ROBERTO SIXTO", grupo: "Grupo 01", modalidad: "REGULAR" },
+        { dia: "Viernes", hora: "15:00 - 17:00", curso: "MECÁNICA DE LA PARTÍCULA Y CUERPO RÍGIDO", aula: "AULA 204", docente: "CABRERA ABANTO VICTOR ENRIQUE", grupo: "Grupo 01", modalidad: "REGULAR" }
+      ],
+      pagos: [
+        { fecha: "30/03/2026", recibo: "1155549", concepto: "MATRICULA ALUMNOS REGULARES", monto: "S/ 100.00", estado: "Pagado" },
+        { fecha: "27/03/2025", recibo: "0600277", concepto: "MATRICULA ALUMNOS REGULARES", monto: "S/ 80.00", estado: "Pagado" },
+        { fecha: "19/03/2024", recibo: "2088588", concepto: "MATRICULA INGRESANTES (COLEGIOS NACIONAL)", monto: "S/ 100.00", estado: "Pagado" }
+      ],
+      deudas: [
+        { numero: 1, detalle: "MATRICULA INGRESANTES (COLEGIOS NACIONAL) 2024", importe: 60.0, estado: "Pagado" },
+        { numero: 2, detalle: "SERVICIO DE ENSEÑANZA A PARTIR DE 2 CURSOS DESAPROBADOS (POR SEMESTRE) 2024 I", importe: 132.0, estado: "Pendiente" },
+        { numero: 3, detalle: "SERVICIO DE ENSEÑANZA A PARTIR DE 2 CURSOS DESAPROBADOS (POR SEMESTRE) 2024 II", importe: 132.0, estado: "Pendiente" },
+        { numero: 4, detalle: "MATRICULA ALUMNOS CON 01 O MAS CURSOS DESAPROBADOS 2025", importe: 80.0, estado: "Pagado" },
+        { numero: 5, detalle: "SERVICIO DE ENSEÑANZA A PARTIR DE 2 CURSOS DESAPROBADOS (POR SEMESTRE) 2025 I", importe: 132.0, estado: "Pendiente" },
+        { numero: 6, detalle: "MATRICULA ALUMNOS CON 01 O MAS CURSOS DESAPROBADOS 2026", importe: 80.0, estado: "Pagado" },
+        { numero: 7, detalle: "SERVICIO DE ENSEÑANZA A PARTIR DE 2 CURSOS DESAPROBADOS (POR SEMESTRE) 2026 I", importe: 132.0, estado: "Pendiente" }
+      ],
+      tutoria: [
+        { dia: "Jueves", hora: "09:00 - 11:00", lugar: "No registrado" }
+      ],
+      comedorUniversitario: [],
+      universidadSaludable: {
+        titulo: "Unidad Funcional de Universidad Saludable",
+        descripcion: "Promueve una cultura de vida saludable en toda la comunidad universitaria mediante actividades de promoción, prevención y educación en salud.",
+        instructivos: [
+          { titulo: "Equipos de Escritorio", descripcion: "Guía de uso para computadoras y laptops" },
+          { titulo: "Dispositivos Android", descripcion: "Guía de uso para celulares y tablets" }
+        ],
+        video: "Rutina de ejercicios"
+      },
+      practicasPreprofesionales: [],
+      variableEtnica: {
+        estado: "Respuestas registradas correctamente.",
+        respuestas: [
+          { pregunta: "1. Por sus costumbres y antepasados, usted se siente parte de:", respuesta: "c) No" },
+          { pregunta: "2. Habla alguna lengua indígena u originaria.", respuesta: "b) No" }
+        ]
+      },
+      notificaciones: [
+        "Nuevo aviso",
+        "Elecciones Estudiantiles 2026",
+        "Encuesta Nacional a Estudiantes y Egresados de Educación Superior Universitaria – ENEEESU 2...",
+        "Prevención y Sanción del Hostigamiento Sexual",
+        "Más habilidades, más oportunidades"
+      ]
+    };
+
+    function construirDatos() {
+      const ext = typeof MIS_DATOS_ACADEMICOS !== 'undefined' && MIS_DATOS_ACADEMICOS ? MIS_DATOS_ACADEMICOS : null;
+      if (!ext) return DATOS_BASE;
+      const perfil = Object.assign({}, DATOS_BASE.perfil, ext.perfil || {});
+      if (!Array.isArray(perfil.escuelasDisponibles) || perfil.escuelasDisponibles.length === 0) {
+        perfil.escuelasDisponibles = DATOS_BASE.perfil.escuelasDisponibles;
+      }
+      if (!Array.isArray(perfil.aniosDisponibles) || perfil.aniosDisponibles.length === 0) {
+        perfil.aniosDisponibles = DATOS_BASE.perfil.aniosDisponibles;
+      }
+      return {
+        perfil: perfil,
+        reportes: Object.assign({}, DATOS_BASE.reportes, ext.reportes || {}),
+        cursosDirigidos: Array.isArray(ext.cursosDirigidos) ? ext.cursosDirigidos : DATOS_BASE.cursosDirigidos,
+        cursos: Array.isArray(ext.cursos) && ext.cursos.length > 0 ? ext.cursos : DATOS_BASE.cursos,
+        horario: Array.isArray(ext.horario) && ext.horario.length > 0 ? ext.horario : DATOS_BASE.horario,
+        pagos: Array.isArray(ext.pagos) && ext.pagos.length > 0 ? ext.pagos : DATOS_BASE.pagos,
+        deudas: Array.isArray(ext.deudas) && ext.deudas.length > 0 ? ext.deudas : DATOS_BASE.deudas,
+        tutoria: Array.isArray(ext.tutoria) && ext.tutoria.length > 0 ? ext.tutoria : DATOS_BASE.tutoria,
+        comedorUniversitario: Array.isArray(ext.comedorUniversitario) ? ext.comedorUniversitario : DATOS_BASE.comedorUniversitario,
+        universidadSaludable: Object.assign({}, DATOS_BASE.universidadSaludable, ext.universidadSaludable || {}),
+        practicasPreprofesionales: Array.isArray(ext.practicasPreprofesionales) ? ext.practicasPreprofesionales : DATOS_BASE.practicasPreprofesionales,
+        variableEtnica: Object.assign({}, DATOS_BASE.variableEtnica, ext.variableEtnica || {}),
+        notificaciones: Array.isArray(ext.notificaciones) && ext.notificaciones.length > 0 ? ext.notificaciones : DATOS_BASE.notificaciones
+      };
+    }
+
+    const appData = construirDatos();
+    const notasState = { escuela: appData.perfil.carrera, anio: "2026", tab: "historial" };
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value === null || value === undefined ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'ES').trim().split(/\s+/);
+      return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : String(name || 'ES').slice(0, 2).toUpperCase();
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('login-pass');
+      const eye = document.getElementById('pass-eye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        eye.setAttribute('data-lucide', 'eye');
+      }
+      refreshIcons();
+    }
+
+    function iniciarSesion() {
+      const user = document.getElementById('login-user').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      const validUser = user === 'alumno2026' || user === appData.perfil.codigo || user === appData.perfil.codigoNivelacion;
+      if (validUser && pass === '123456') {
+        document.getElementById('login-error').style.display = 'none';
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-shell').style.display = 'flex';
+        document.getElementById('topbar-name').textContent = appData.perfil.nombreCompleto;
+        document.getElementById('topbar-notif-count').textContent = appData.notificaciones.length;
+        navigate('inicio');
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    }
+
+    function logout() {
+      closeModal();
+      document.getElementById('app-shell').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('mobile-overlay');
+      if (sidebar.classList.contains('-translate-x-full')) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.style.display = 'block';
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.style.display = 'none';
+      }
+    }
+
+    function getFormattedDate() {
+      const texto = new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    function getTodayName() {
+      return ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'][new Date().getDay()];
+    }
+
+    function getGreeting() {
+      const hora = new Date().getHours();
+      if (hora < 12) return 'Buenos días';
+      if (hora < 19) return 'Buenas tardes';
+      return 'Buenas noches';
+    }
+
+    function getStats() {
+      const cursosPregrado = appData.cursos.filter(function(c) { return !c.escuela || c.escuela === appData.perfil.carrera; });
+      const aprobados = cursosPregrado.filter(function(c) { return c.nota !== null && Number(c.nota) >= 11; });
+      const evaluados = cursosPregrado.filter(function(c) { return c.nota !== null && Number(c.creditos) > 0; });
+      const creditosAprobados = aprobados.reduce(function(acc, c) { return acc + Number(c.creditos); }, 0);
+      const sumaPonderada = evaluados.reduce(function(acc, c) { return acc + (Number(c.nota) * Number(c.creditos)); }, 0);
+      const totalCredEval = evaluados.reduce(function(acc, c) { return acc + Number(c.creditos); }, 0);
+      const promedio = totalCredEval > 0 ? (sumaPonderada / totalCredEval).toFixed(2) : '0.00';
+      const totalCarrera = Number(appData.perfil.creditosTotalesCarrera) > 0 ? Number(appData.perfil.creditosTotalesCarrera) : 220;
+      const avancePct = Math.min(100, Math.round((creditosAprobados / totalCarrera) * 100));
+      const cursosActuales = cursosPregrado.filter(function(c) { return c.periodo === appData.perfil.periodoActual; });
+      const creditosEnCurso = cursosActuales.reduce(function(acc, c) { return acc + Number(c.creditos); }, 0);
+      const evalActuales = cursosActuales.filter(function(c) { return c.nota !== null && Number(c.creditos) > 0; });
+      const sumaActual = evalActuales.reduce(function(acc, c) { return acc + (Number(c.nota) * Number(c.creditos)); }, 0);
+      const credActual = evalActuales.reduce(function(acc, c) { return acc + Number(c.creditos); }, 0);
+      const promedioSemestre = credActual > 0 ? (sumaActual / credActual).toFixed(2) : 'Pendiente';
+      const totalDeudaPendiente = appData.deudas.reduce(function(acc, d) { return d.estado === 'Pendiente' ? acc + Number(d.importe) : acc; }, 0);
+      return {
+        cursosPregrado: cursosPregrado,
+        creditosAprobados: creditosAprobados,
+        creditosEnCurso: creditosEnCurso,
+        totalCarrera: totalCarrera,
+        promedio: promedio,
+        avancePct: avancePct,
+        cursosActuales: cursosActuales,
+        promedioSemestre: promedioSemestre,
+        totalCursosAprobados: aprobados.length,
+        totalDeudaPendiente: totalDeudaPendiente
+      };
+    }
+
+    function openModal(html, maxWidthClass) {
+      const container = document.getElementById('modal-container');
+      const box = document.getElementById('modal-box');
+      box.className = 'w-full ' + (maxWidthClass || 'max-w-3xl') + ' bg-[#111827] border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden my-auto';
+      box.innerHTML = html;
+      container.style.display = 'flex';
+      document.body.classList.add('overflow-hidden');
+      refreshIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-container').style.display = 'none';
+      document.getElementById('modal-box').innerHTML = '';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'modal-container') closeModal();
+    }
+
+    function openLightboxByCourse(cursoIdx) {
+      const c = appData.cursos[cursoIdx];
+      if (!c) return;
+      document.getElementById('lightbox-img').src = c.imagenAsistencia || ('archivos/asistencia-' + c.codigo + '.jpg');
+      document.getElementById('lightbox-container').style.display = 'flex';
+      refreshIcons();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-container').style.display = 'none';
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (document.getElementById('lightbox-container').style.display !== 'none') closeLightbox();
+        else if (document.getElementById('modal-container').style.display !== 'none') closeModal();
+      }
+    });
+
+    function openDetalleNotasModal(cursoIdx) {
+      const c = appData.cursos[cursoIdx];
+      if (!c) return;
+      const detalles = Array.isArray(c.detalleNotas) ? c.detalleNotas : [];
+      const promedioTexto = c.nota !== null ? Number(c.nota).toFixed(2) : 'En curso';
+      const promedioColor = c.nota === null ? 'text-slate-300 bg-slate-800 border border-slate-700' : Number(c.nota) >= 11 ? 'text-emerald-300 bg-emerald-500/20 border border-emerald-500/40' : 'text-rose-300 bg-rose-500/20 border border-rose-500/40';
+
+      const notasGrid = detalles.length === 0
+        ? '<div class="p-6 text-center text-xs text-slate-400">No hay evaluaciones parciales registradas para este curso.</div>'
+        : '<div class="rounded-xl overflow-hidden border border-slate-700/70">' +
+            '<div class="grid" style="grid-template-columns: repeat(' + detalles.length + ', minmax(0, 1fr));">' +
+              detalles.map(function(d) { return '<div class="bg-[#7c3aed] py-2.5 px-2 text-center text-[11px] font-bold tracking-wider uppercase text-white">NOTA ' + d.numero + '</div>'; }).join('') +
+            '</div>' +
+            '<div class="grid bg-[#131b2e]" style="grid-template-columns: repeat(' + detalles.length + ', minmax(0, 1fr));">' +
+              detalles.map(function(d) {
+                let pillClass = 'bg-slate-700 text-slate-300';
+                if (d.nota !== null && d.nota !== undefined) {
+                  if (Number(d.nota) >= 14) pillClass = 'bg-emerald-600 text-white';
+                  else if (Number(d.nota) >= 11) pillClass = 'bg-amber-600 text-white';
+                  else pillClass = 'bg-rose-600 text-white';
+                }
+                return '<div class="py-4 px-2 flex items-center justify-center"><span class="px-3 py-1 rounded-md text-xs font-extrabold ' + pillClass + '">' + (d.nota !== null && d.nota !== undefined ? Number(d.nota).toFixed(2) : '-') + '</span></div>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="mt-4 rounded-xl overflow-hidden border border-slate-800 bg-[#0d1322]">' +
+            '<div class="px-4 py-2.5 text-[11px] font-bold tracking-wider uppercase text-slate-300 border-b border-slate-800">LEYENDA</div>' +
+            '<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="bg-slate-800/60 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-2.5 px-4 w-20">NOTA</th><th class="py-2.5 px-4">DESCRIPCIÓN</th><th class="py-2.5 px-4 text-right w-24">PESO</th></tr></thead><tbody class="divide-y divide-slate-800/80">' +
+              detalles.map(function(d) {
+                return '<tr><td class="py-3 px-4"><span class="w-6 h-6 rounded-full bg-purple-600/80 text-white text-[11px] font-bold inline-flex items-center justify-center">' + d.numero + '</span></td><td class="py-3 px-4 text-slate-200 font-medium">' + escapeHtml(d.descripcion) + '</td><td class="py-3 px-4 text-right"><span class="px-2.5 py-0.5 rounded-full bg-emerald-600/90 text-white text-[11px] font-bold">' + Number(d.peso).toFixed(2) + '</span></td></tr>';
+              }).join('') +
+            '</tbody></table></div>' +
+          '</div>';
+
+      openModal(
+        '<div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-[#151d30]">' +
+          '<div><div class="text-[10px] font-semibold tracking-widest uppercase text-slate-400">DETALLE DE NOTAS • ' + escapeHtml(c.periodo) + '</div><h3 class="text-sm sm:text-base font-extrabold text-white mt-0.5">' + escapeHtml(c.nombre) + '</h3></div>' +
+          '<button type="button" onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>' +
+        '</div>' +
+        '<div class="p-5 sm:p-6 space-y-4">' + notasGrid +
+          '<div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">' +
+            '<div class="flex items-center gap-2 text-xs"><span class="text-slate-400">Promedio Final:</span><span class="px-3 py-1 rounded-full font-bold ' + promedioColor + '">' + promedioTexto + '</span></div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" onclick="imprimirBoletaCurso(' + cursoIdx + ')" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Boleta</button>' +
+              '<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">Cerrar</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>',
+        'max-w-3xl'
+      );
+    }
+
+    function openHorarioCursoModal(cursoIdx) {
+      const c = appData.cursos[cursoIdx];
+      if (!c) return;
+      const sesiones = Array.isArray(c.horarioCurso) ? c.horarioCurso : [];
+      const tabla = sesiones.length === 0
+        ? '<div class="p-6 text-center text-xs text-slate-400">No hay horario registrado para este curso.</div>'
+        : '<div class="rounded-xl overflow-hidden border border-slate-800"><div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr class="bg-[#0d8b74] text-white text-[11px] font-bold tracking-wider uppercase"><th class="py-3 px-4 text-left">N°</th><th class="py-3 px-4">DÍA</th><th class="py-3 px-4">AULA</th><th class="py-3 px-4">ENTRADA</th><th class="py-3 px-4">SALIDA</th></tr></thead><tbody class="divide-y divide-slate-800 bg-[#131b2e]">' +
+          sesiones.map(function(s, i) {
+            return '<tr><td class="py-3.5 px-4 text-left"><span class="w-6 h-6 rounded-full bg-teal-600/40 border border-teal-500/50 text-teal-300 text-[11px] font-bold inline-flex items-center justify-center">' + (i + 1) + '</span></td><td class="py-3.5 px-4"><span class="px-3 py-1 rounded-full bg-[#1d63ed] text-white text-[11px] font-bold uppercase">' + escapeHtml(s.dia) + '</span></td><td class="py-3.5 px-4 text-slate-200 font-semibold">' + escapeHtml(s.aula) + '</td><td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold">' + escapeHtml(s.entrada) + '</span></td><td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold">' + escapeHtml(s.salida) + '</span></td></tr>';
+          }).join('') +
+          '</tbody></table></div></div>';
+
+      openModal(
+        '<div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-[#151d30]">' +
+          '<div><div class="text-[10px] font-semibold tracking-widest uppercase text-slate-400">HORARIO • ' + escapeHtml(c.periodo) + '</div><h3 class="text-sm sm:text-base font-extrabold text-white mt-0.5">' + escapeHtml(c.nombre) + '</h3></div>' +
+          '<button type="button" onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>' +
+        '</div>' +
+        '<div class="p-5 sm:p-6 space-y-5">' + tabla + '<div class="flex justify-end"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">Cerrar</button></div></div>',
+        'max-w-2xl'
+      );
+    }
+
+    function openAsistenciaModal(cursoIdx, modo) {
+      const c = appData.cursos[cursoIdx];
+      if (!c) return;
+      const lista = Array.isArray(c.asistencias) ? c.asistencias : [];
+      const mostrarImagen = modo === 'imagen' || (modo !== 'tabla' && lista.length === 0);
+      let pctTexto = c.porcentajeInasistencia || '0.00%';
+      if (lista.length > 0 && !c.porcentajeInasistencia) {
+        const ausentes = lista.filter(function(a) { return a.estado.toLowerCase() === 'ausente'; }).length;
+        pctTexto = ((ausentes / lista.length) * 100).toFixed(2) + '%';
+      }
+
+      const vistaTabla =
+        '<div class="rounded-xl bg-[#7f1d1d]/80 border border-rose-500/40 px-4 py-3.5 flex items-center justify-between">' +
+          '<span class="text-xs font-bold tracking-wider uppercase text-rose-100">% DE INASISTENCIA</span>' +
+          '<span class="text-lg font-extrabold text-rose-200">' + escapeHtml(pctTexto) + '</span>' +
+        '</div>' +
+        '<div class="rounded-xl overflow-hidden border border-slate-800">' +
+          '<div class="grid grid-cols-12 bg-[#4f46e5] text-white text-[11px] font-bold tracking-wider uppercase py-2.5 px-4"><div class="col-span-2">N°</div><div class="col-span-5 text-center">FECHA</div><div class="col-span-5 text-center">ASISTIÓ</div></div>' +
+          '<div class="max-h-80 overflow-y-auto divide-y divide-slate-800/80 bg-[#131b2e]">' +
+            lista.map(function(a) {
+              const esPresente = a.estado.toLowerCase() === 'presente';
+              return '<div class="grid grid-cols-12 items-center py-2.5 px-4 text-xs hover:bg-blue-950/40 transition"><div class="col-span-2"><span class="w-6 h-6 rounded-full bg-[#1d63ed] text-white text-[10px] font-bold inline-flex items-center justify-center">' + a.numero + '</span></div><div class="col-span-5 text-center text-slate-200 font-medium">' + escapeHtml(a.fecha) + '</div><div class="col-span-5 text-center"><span class="px-3 py-1 rounded-full text-[11px] font-bold ' + (esPresente ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white') + '">' + escapeHtml(a.estado) + '</span></div></div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+
+      const imgSrc = escapeHtml(c.imagenAsistencia || ('archivos/asistencia-' + c.codigo + '.jpg'));
+      const vistaImagen =
+        '<div class="rounded-xl border border-slate-800 bg-[#090d16] p-4 text-center space-y-3">' +
+          '<img src="' + imgSrc + '" alt="Asistencia" onclick="openLightboxByCourse(' + cursoIdx + ')" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" class="w-full max-h-[60vh] object-contain rounded-lg cursor-zoom-in mx-auto border border-slate-800" />' +
+          '<div style="display: none;" class="py-10 px-4 text-xs text-slate-400">Registro de asistencia en proceso de actualización para este curso.</div>' +
+          '<div class="pt-1"><button type="button" onclick="openLightboxByCourse(' + cursoIdx + ')" class="px-3.5 py-2 rounded-lg bg-[#1d63ed] hover:bg-blue-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Ampliar imagen</button></div>' +
+        '</div>';
+
+      const botonesModo = lista.length > 0
+        ? '<div class="flex items-center gap-2 text-xs">' +
+            '<button type="button" onclick="openAsistenciaModal(' + cursoIdx + ', \'tabla\')" class="px-3 py-1.5 rounded-lg font-semibold transition ' + (!mostrarImagen ? 'bg-[#1d63ed] text-white' : 'bg-slate-800 text-slate-300 hover:text-white') + '">Registro detallado (' + lista.length + ')</button>' +
+            '<button type="button" onclick="openAsistenciaModal(' + cursoIdx + ', \'imagen\')" class="px-3 py-1.5 rounded-lg font-semibold transition ' + (mostrarImagen ? 'bg-[#1d63ed] text-white' : 'bg-slate-800 text-slate-300 hover:text-white') + '">Ver imagen adjunta</button>' +
+          '</div>'
+        : '';
+
+      openModal(
+        '<div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-[#151d30]">' +
+          '<div><div class="text-[10px] font-semibold tracking-widest uppercase text-slate-400">ASISTENCIA • ' + escapeHtml(c.periodo) + '</div><h3 class="text-sm sm:text-base font-extrabold text-white mt-0.5">' + escapeHtml(c.nombre) + '</h3></div>' +
+          '<button type="button" onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>' +
+        '</div>' +
+        '<div class="p-5 sm:p-6 space-y-4">' + botonesModo + (mostrarImagen ? vistaImagen : vistaTabla) + '<div class="flex justify-end pt-1"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">Cerrar</button></div></div>',
+        'max-w-2xl'
+      );
+    }
+
+    function imprimirBoletaCurso(cursoIdx) {
+      const c = appData.cursos[cursoIdx];
+      if (!c) return;
+      const p = appData.perfil;
+      const detalles = Array.isArray(c.detalleNotas) ? c.detalleNotas : [];
+      const win = window.open('', '_blank', 'width=820,height=700');
+      if (!win) return;
+      const filas = detalles.length === 0
+        ? '<tr><td colspan="4">Sin evaluaciones parciales registradas.</td></tr>'
+        : detalles.map(function(d) {
+            return '<tr><td>Nota ' + d.numero + '</td><td>' + escapeHtml(d.descripcion) + '</td><td class="right">' + Number(d.peso).toFixed(2) + '</td><td class="right">' + (d.nota !== null && d.nota !== undefined ? Number(d.nota).toFixed(2) : '-') + '</td></tr>';
+          }).join('');
+
+      win.document.write(
+        '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><title>Boleta - ' + escapeHtml(c.codigo) + '</title>' +
+        '<style>body{font-family:Arial,sans-serif;color:#111827;padding:32px}h1{font-size:18px;margin:0 0 4px}p{font-size:12px;color:#4b5563;margin:2px 0}.box{border:1px solid #d1d5db;border-radius:8px;padding:14px;margin:18px 0;font-size:12px}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left}th{background:#f3f4f6}.right{text-align:right}</style>' +
+        '</head><body><h1>BOLETA ACADÉMICA DE ASIGNATURA</h1><p>Intranet Estudiante • Portal del Estudiante</p>' +
+        '<div class="box"><strong>Estudiante:</strong> ' + escapeHtml(p.nombreCompleto) + '<br /><strong>Código:</strong> ' + escapeHtml(p.codigo) + '<br /><strong>Escuela:</strong> ' + escapeHtml(c.escuela || p.carrera) + '<br /><strong>Periodo:</strong> ' + escapeHtml(c.periodo) + ' | <strong>Curso:</strong> ' + escapeHtml(c.codigo) + ' - ' + escapeHtml(c.nombre) + '<br /><strong>Docente:</strong> ' + escapeHtml(c.docente || 'No registrado') + ' | <strong>Créditos:</strong> ' + c.creditos + '</div>' +
+        '<table><thead><tr><th>Unidad</th><th>Descripción</th><th class="right">Peso</th><th class="right">Nota</th></tr></thead><tbody>' + filas + '</tbody><tfoot><tr><th colspan="3" class="right">PROMEDIO FINAL</th><th class="right">' + (c.nota !== null ? Number(c.nota).toFixed(2) : 'En curso') + '</th></tr></tfoot></table></body></html>'
+      );
+      win.document.close();
+      win.focus();
+      win.print();
+    }
+
+    function changeNotasFilter(tipo, valor) {
+      if (tipo === 'escuela') {
+        notasState.escuela = valor;
+        notasState.anio = valor.indexOf('NIVELACION') !== -1 ? '2024' : '2026';
+      } else if (tipo === 'anio') {
+        notasState.anio = valor;
+      } else if (tipo === 'tab') {
+        notasState.tab = valor;
+      }
+      navigate('notas');
+    }
+
+    function navigate(view) {
+      document.querySelectorAll('.sidebar-item').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('mobile-overlay').style.display = 'none';
+      }
+
+      const main = document.getElementById('main-content');
+      const stats = getStats();
+      const hoyNombre = getTodayName();
+      const clasesHoy = appData.horario.filter(function(h) { return h.dia.toLowerCase() === hoyNombre.toLowerCase(); });
+      const circunferencia = 113.1;
+      const offset = (circunferencia * (1 - stats.avancePct / 100)).toFixed(1);
+
+      if (view === 'inicio') {
+        main.innerHTML =
+          '<section class="hero-banner rounded-2xl p-6 lg:p-7 shadow-xl text-white"><div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center"><div class="xl:col-span-5"><p class="text-xs text-blue-100/85 font-medium">' + escapeHtml(getFormattedDate()) + '</p><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">' + escapeHtml(getGreeting()) + ', ' + escapeHtml(appData.perfil.primerNombre) + '</h1><p class="text-xs text-blue-100/90 mt-2">' + escapeHtml(appData.perfil.carrera) + ' • Último periodo: ' + escapeHtml(appData.perfil.periodoActual) + '</p></div>' +
+          '<div class="xl:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">' +
+            '<button type="button" onclick="navigate(\'notas\')" class="hero-metric rounded-xl p-4 text-left transition cursor-pointer"><div class="flex items-center justify-between text-[11px] text-blue-100/90"><span class="flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Promedio ponderado acumulado</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-80"></i></div><div class="text-2xl font-extrabold mt-2.5">' + stats.promedio + '</div><div class="text-[11px] text-blue-100/80 mt-1">Hasta ' + escapeHtml(appData.perfil.periodoAnterior || '2026 - I') + ' • ' + stats.creditosAprobados + ' créditos aprobados</div></button>' +
+            '<button type="button" onclick="navigate(\'avance\')" class="hero-metric rounded-xl p-4 text-left transition cursor-pointer"><div class="flex items-center justify-between text-[11px] text-blue-100/90"><span class="flex items-center gap-1.5"><i data-lucide="pie-chart" class="w-3.5 h-3.5"></i> Avance curricular</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-80"></i></div><div class="flex items-center justify-between mt-2"><div><div class="text-2xl font-extrabold">' + stats.avancePct + '%</div><div class="text-[11px] text-blue-100/80 mt-0.5">' + stats.creditosAprobados + ' de ' + stats.totalCarrera + ' créditos</div></div><svg class="w-11 h-11 -rotate-90 shrink-0" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + circunferencia + '" stroke-dashoffset="' + offset + '"></circle></svg></div></button>' +
+            '<button type="button" onclick="navigate(\'horario\')" class="hero-metric rounded-xl p-4 text-left transition cursor-pointer"><div class="flex items-center justify-between text-[11px] text-blue-100/90"><span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Clases de hoy</span><i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-80"></i></div><div class="text-xl font-extrabold mt-2.5 leading-snug">' + (clasesHoy.length > 0 ? clasesHoy.length + (clasesHoy.length === 1 ? ' clase hoy' : ' clases hoy') : 'Sin clases hoy') + '</div><div class="text-[11px] text-blue-100/80 mt-1">' + escapeHtml(hoyNombre) + ' • Ver horario</div></button>' +
+          '</div></div></section>' +
+          '<section class="grid grid-cols-1 lg:grid-cols-12 gap-6"><div class="lg:col-span-8 space-y-6">' +
+            '<div class="card-dark p-5"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center"><i data-lucide="calendar-clock" class="w-4 h-4"></i></div><h2 class="text-sm font-bold text-white">Horario de hoy (' + escapeHtml(hoyNombre) + ')</h2></div><button type="button" onclick="navigate(\'horario\')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-blue-400 font-medium transition">Ver horario →</button></div>' +
+            (clasesHoy.length === 0 ? '<p class="text-xs text-slate-400 py-2">No tienes clases programadas para hoy.</p>' : '<div class="space-y-2.5">' + clasesHoy.map(function(h) { return '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-[#090d16] border border-slate-800/80"><div><div class="text-xs font-semibold text-white">' + escapeHtml(h.curso) + '</div><div class="text-[11px] text-slate-400 mt-0.5">' + escapeHtml(h.aula) + (h.grupo ? ' • ' + escapeHtml(h.grupo) : '') + '</div></div><span class="text-xs font-medium text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 rounded-md self-start sm:self-center">' + escapeHtml(h.hora) + '</span></div>'; }).join('') + '</div>') + '</div>' +
+            '<div class="card-dark p-5"><div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i data-lucide="book-open" class="w-4 h-4"></i></div><h2 class="text-sm font-bold text-white">Último semestre • ' + escapeHtml(appData.perfil.periodoActual) + '</h2></div><button type="button" onclick="navigate(\'notas\')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-blue-400 font-medium transition">Ver historial completo →</button></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-2.5 pr-4">Curso</th><th class="py-2.5 px-4 text-center">Créditos</th><th class="py-2.5 pl-4 text-right">Nota</th></tr></thead><tbody class="divide-y divide-slate-800/70 text-xs">' +
+            (stats.cursosActuales.length === 0 ? '<tr><td colspan="3" class="py-4 text-center text-slate-400">No hay asignaturas registradas en este periodo.</td></tr>' : stats.cursosActuales.map(function(c) { return '<tr class="hover:bg-slate-800/30 transition"><td class="py-3 pr-4 font-semibold text-white">' + escapeHtml(c.nombre) + '</td><td class="py-3 px-4 text-center text-slate-300">' + c.creditos + '</td><td class="py-3 pl-4 text-right">' + (c.nota !== null ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ' + (Number(c.nota) >= 11 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400') + '">' + Number(c.nota).toFixed(2) + '</span>' : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">En curso</span>') + '</td></tr>'; }).join('')) +
+            '</tbody><tfoot><tr class="border-t border-slate-800 text-xs"><td class="pt-3.5 text-slate-400 font-medium">Promedio del semestre</td><td class="pt-3.5 text-center text-slate-400 font-medium">' + stats.creditosEnCurso + ' créd.</td><td class="pt-3.5 text-right"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">' + stats.promedioSemestre + '</span></td></tr></tfoot></table></div></div>' +
+          '</div><div class="lg:col-span-4 space-y-6">' +
+            '<div class="card-dark p-5"><div class="flex items-center gap-2.5 mb-4"><div class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center"><i data-lucide="bell" class="w-4 h-4"></i></div><div class="flex items-center gap-2"><h2 class="text-sm font-bold text-white">Notificaciones</h2><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#1d63ed] text-white">' + appData.notificaciones.length + ' Sin leer</span></div></div><ul class="divide-y divide-slate-800/80 text-xs">' + appData.notificaciones.map(function(n) { return '<li class="py-3 flex items-start gap-2.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span><span class="leading-relaxed">' + escapeHtml(n) + '</span></li>'; }).join('') + '</ul></div>' +
+            '<div class="card-dark p-5"><div class="flex items-center gap-2.5 mb-4"><div class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center"><i data-lucide="layout-grid" class="w-4 h-4"></i></div><h2 class="text-sm font-bold text-white">Accesos frecuentes</h2></div><div class="grid grid-cols-2 gap-2.5 text-xs">' +
+              '<button type="button" onclick="navigate(\'inscripciones\')" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#090d16] border border-slate-800 hover:border-blue-500/50 text-slate-200 transition text-left"><span class="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i></span><span class="font-medium truncate">Inscripciones</span></button>' +
+              '<button type="button" onclick="navigate(\'pagos\')" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#090d16] border border-slate-800 hover:border-blue-500/50 text-slate-200 transition text-left"><span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i></span><span class="font-medium truncate">Pagos</span></button>' +
+              '<button type="button" onclick="navigate(\'avance\')" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#090d16] border border-slate-800 hover:border-blue-500/50 text-slate-200 transition text-left"><span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0"><i data-lucide="pie-chart" class="w-3.5 h-3.5"></i></span><span class="font-medium truncate">Avance</span></button>' +
+              '<button type="button" onclick="navigate(\'datos\')" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#090d16] border border-slate-800 hover:border-blue-500/50 text-slate-200 transition text-left"><span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0"><i data-lucide="user" class="w-3.5 h-3.5"></i></span><span class="font-medium truncate">Datos Personales</span></button>' +
+              '<button type="button" onclick="navigate(\'deudas\')" class="col-span-2 flex items-center justify-between p-3 rounded-xl bg-[#090d16] border border-slate-800 hover:border-amber-500/50 text-slate-200 transition text-left"><div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="receipt" class="w-3.5 h-3.5"></i></span><span class="font-medium">Deudas pendientes</span></div><span class="text-xs font-bold text-rose-400">S/ ' + stats.totalDeudaPendiente.toFixed(2) + '</span></button>' +
+            '</div></div>' +
+          '</div></section>';
+      } else if (view === 'notas') {
+        const escuelas = appData.perfil.escuelasDisponibles;
+        const anios = appData.perfil.aniosDisponibles;
+        const cursosFiltrados = appData.cursos
+          .map(function(c, idx) { return { curso: c, idx: idx }; })
+          .filter(function(item) {
+            const escCurso = item.curso.escuela || appData.perfil.carrera;
+            const anioCurso = item.curso.anio || String(item.curso.periodo || '').slice(0, 4);
+            return escCurso === notasState.escuela && anioCurso === notasState.anio;
+          });
+        const reportes = appData.reportes;
+
+        const cuerpoTabla = cursosFiltrados.length === 0
+          ? '<tr><td colspan="9" class="py-10 text-center text-slate-400">No hay cursos registrados para el filtro seleccionado.</td></tr>'
+          : cursosFiltrados.map(function(item) {
+              const c = item.curso;
+              const idx = item.idx;
+              const prom = c.nota === null ? '<span class="font-semibold text-slate-400">-</span>' : Number(c.nota) >= 11 ? '<span class="font-bold text-emerald-400">' + Number(c.nota).toFixed(2) + '</span>' : '<span class="font-bold text-rose-500">' + Number(c.nota).toFixed(2) + '</span>';
+              return '<tr class="hover:bg-slate-800/30 transition">' +
+                '<td class="py-3.5 px-4 text-slate-300 whitespace-nowrap">' + escapeHtml(c.periodo) + '</td>' +
+                '<td class="py-3.5 px-4 font-semibold text-white min-w-[230px]">' + escapeHtml(c.codigo) + ' - ' + escapeHtml(c.nombre) + '</td>' +
+                '<td class="py-3.5 px-3 text-center text-slate-300 whitespace-nowrap">' + escapeHtml(c.grupo || '-') + '</td>' +
+                '<td class="py-3.5 px-3 text-center text-slate-300 whitespace-nowrap">' + escapeHtml(c.seccion || 'HUANUCO') + '</td>' +
+                '<td class="py-3.5 px-3 text-center whitespace-nowrap">' + prom + '</td>' +
+                '<td class="py-3.5 px-3 text-center text-slate-300 whitespace-nowrap">' + escapeHtml(c.fecha || '—') + '</td>' +
+                '<td class="py-3.5 px-3 text-center text-slate-300 whitespace-nowrap">' + escapeHtml(c.modalidad || 'REGULAR') + '</td>' +
+                '<td class="py-3.5 px-4 text-slate-300 min-w-[200px]">' + escapeHtml(c.docente || '—') + '</td>' +
+                '<td class="py-3.5 px-4"><div class="flex items-center justify-center gap-1.5">' +
+                  '<button type="button" onclick="openDetalleNotasModal(' + idx + ')" title="Detalle de Notas" class="w-7 h-7 rounded-md bg-blue-500/15 hover:bg-blue-500/30 border border-blue-500/40 text-blue-400 inline-flex items-center justify-center transition"><i data-lucide="list-checks" class="w-3.5 h-3.5"></i></button>' +
+                  '<button type="button" onclick="openHorarioCursoModal(' + idx + ')" title="Horario del Curso" class="w-7 h-7 rounded-md bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-400 inline-flex items-center justify-center transition"><i data-lucide="calendar" class="w-3.5 h-3.5"></i></button>' +
+                  '<button type="button" onclick="openAsistenciaModal(' + idx + ')" title="Asistencias" class="w-7 h-7 rounded-md bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/40 text-amber-400 inline-flex items-center justify-center transition"><i data-lucide="calendar-check" class="w-3.5 h-3.5"></i></button>' +
+                  '<a href="' + escapeHtml(c.silaboPdf || ('archivos/silabo-' + c.codigo + '.pdf')) + '" target="_blank" rel="noopener noreferrer" title="Sílabo / PDF" class="w-7 h-7 rounded-md bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-400 inline-flex items-center justify-center transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i></a>' +
+                '</div></td></tr>';
+            }).join('');
+
+        const contenidoTab = notasState.tab === 'historial'
+          ? '<div class="card-dark overflow-hidden"><div class="p-4 sm:p-5 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></div><div><h2 class="text-sm font-bold text-white leading-none">Historial de Notas</h2><p class="text-[11px] text-slate-400 mt-1">Año académico ' + escapeHtml(notasState.anio) + ' y cursos registrados</p></div></div><div class="flex flex-wrap items-center gap-2 text-xs">' +
+            '<a href="' + escapeHtml(reportes.inscripcion2026_1) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#131d33] hover:bg-[#1a2744] border border-blue-500/40 text-blue-300 font-medium transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Reporte de inscripción 2026-I</span></a>' +
+            '<a href="' + escapeHtml(reportes.inscripcion2026_2) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#131d33] hover:bg-[#1a2744] border border-blue-500/40 text-blue-300 font-medium transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Reporte de inscripción 2026-II</span></a>' +
+            '<a href="' + escapeHtml(reportes.historialNotas) + '" target="_blank" download class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 font-semibold transition"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Descargar</span></a>' +
+            '</div></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-800 bg-[#0d1322] text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-3.5 px-4 whitespace-nowrap">PERIODO</th><th class="py-3.5 px-4">CURSO</th><th class="py-3.5 px-3 text-center">GRUPO</th><th class="py-3.5 px-3 text-center">SECCIÓN</th><th class="py-3.5 px-3 text-center">PROMEDIO</th><th class="py-3.5 px-3 text-center">FECHA</th><th class="py-3.5 px-3 text-center">MODALIDAD</th><th class="py-3.5 px-4">DOCENTE</th><th class="py-3.5 px-4 text-center">OPCIONES</th></tr></thead><tbody class="divide-y divide-slate-800/70 text-xs">' + cuerpoTabla + '</tbody></table></div></div>'
+          : '<div class="card-dark p-6 text-center"><div class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 mx-auto flex items-center justify-center mb-3"><i data-lucide="book-open" class="w-5 h-5"></i></div><h2 class="text-sm font-bold text-white">Cursos dirigidos preinscritos</h2><p class="text-xs text-slate-400 mt-1">No tienes cursos dirigidos preinscritos en el periodo ' + escapeHtml(notasState.anio) + '.</p></div>';
+
+        main.innerHTML =
+          '<section class="space-y-5"><div class="card-dark p-5 sm:p-6"><div class="flex items-center gap-3.5"><div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center shrink-0"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></div><div><h1 class="text-lg sm:text-xl font-bold text-white leading-tight">Historial de Notas</h1><p class="text-xs text-slate-400 mt-0.5">Consulta tus notas, horarios y asistencia por periodo académico.</p></div></div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-12 gap-4 mt-5"><div class="md:col-span-8"><label class="block text-[11px] font-medium text-slate-400 mb-1.5">Escuela Profesional</label><select onchange="changeNotasFilter(\'escuela\', this.value)" class="w-full px-3.5 py-2.5 rounded-lg bg-[#090d16] border border-slate-700 text-xs font-medium text-white focus:outline-none focus:border-[#1d63ed]">' + escuelas.map(function(esc) { return '<option value="' + escapeHtml(esc) + '" ' + (notasState.escuela === esc ? 'selected' : '') + '>' + escapeHtml(esc) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="md:col-span-4"><label class="block text-[11px] font-medium text-slate-400 mb-1.5">Año Académico</label><select onchange="changeNotasFilter(\'anio\', this.value)" class="w-full px-3.5 py-2.5 rounded-lg bg-[#090d16] border border-slate-700 text-xs font-medium text-white focus:outline-none focus:border-[#1d63ed]">' + anios.map(function(a) { return '<option value="' + escapeHtml(a) + '" ' + (notasState.anio === a ? 'selected' : '') + '>' + escapeHtml(a) + '</option>'; }).join('') + '</select></div></div>' +
+          '<div class="grid grid-cols-2 gap-1 p-1 mt-5 rounded-full bg-[#090d16] border border-slate-800 text-xs">' +
+            '<button type="button" onclick="changeNotasFilter(\'tab\', \'historial\')" class="py-2 px-3 rounded-full font-semibold flex items-center justify-center gap-2 transition ' + (notasState.tab === 'historial' ? 'bg-[#162138] text-emerald-400 border border-slate-700/80' : 'text-slate-400 hover:text-white') + '"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Historial de Notas</span></button>' +
+            '<button type="button" onclick="changeNotasFilter(\'tab\', \'dirigidos\')" class="py-2 px-3 rounded-full font-semibold flex items-center justify-center gap-2 transition ' + (notasState.tab === 'dirigidos' ? 'bg-[#162138] text-emerald-400 border border-slate-700/80' : 'text-slate-400 hover:text-white') + '"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Cursos dirigidos preinscritos</span></button>' +
+          '</div></div>' + contenidoTab + '</section>';
+      } else if (view === 'datos') {
+        const p = appData.perfil;
+        main.innerHTML =
+          '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6"><div class="lg:col-span-8 space-y-6">' +
+            '<section class="hero-banner rounded-2xl p-6 text-white shadow-xl"><div class="flex flex-wrap items-start justify-between gap-4"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 overflow-hidden flex items-center justify-center text-xl font-extrabold shrink-0"><img src="foto-perfil.jpg" alt="Foto perfil" class="w-full h-full object-cover" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" /><div style="display: none;" class="w-full h-full items-center justify-center">' + escapeHtml(getInitials(p.nombreCompleto)) + '</div></div><div><h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">' + escapeHtml(p.nombreCompleto) + '</h1><p class="text-xs text-blue-100/90 mt-1">D.N.I. ' + escapeHtml(p.dni || 'No registrado') + '</p></div></div><span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">• ' + escapeHtml(p.estadoMatricula || 'ACTIVO') + '</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-5 border-t border-white/15 text-xs"><div><div class="text-[10px] text-blue-100/80 uppercase tracking-wider">Código Universitario</div><div class="text-lg font-extrabold font-mono mt-0.5">' + escapeHtml(p.codigo) + '</div>' + (p.codigoNivelacion ? '<div class="text-[10px] text-blue-100/75 mt-0.5">Nivelación: ' + escapeHtml(p.codigoNivelacion) + '</div>' : '') + '</div><div class="sm:col-span-2"><div class="text-[10px] text-blue-100/80 uppercase tracking-wider">Escuela Profesional</div><div class="mt-1 px-3 py-2 rounded-lg bg-[#090d16]/40 border border-white/15 font-semibold">' + escapeHtml(p.carrera) + '</div></div></div></section>' +
+            '<section class="card-dark p-5 sm:p-6"><h2 class="text-sm font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-blue-400"></i> Datos personales</h2><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs"><div><div class="text-slate-400 text-[11px]">Género</div><div class="font-semibold text-white mt-1">' + escapeHtml(p.genero) + '</div></div><div><div class="text-slate-400 text-[11px]">Estado Civil</div><div class="font-semibold text-white mt-1">' + escapeHtml(p.estadoCivil) + '</div></div><div><div class="text-slate-400 text-[11px]">Celular</div><div class="font-semibold text-white mt-1">' + escapeHtml(p.telefono) + '</div></div><div class="sm:col-span-2"><div class="text-slate-400 text-[11px]">Correo Personal</div><div class="font-semibold text-white mt-1 break-all">' + escapeHtml(p.correoPersonal) + '</div></div><div><div class="text-slate-400 text-[11px]">Fecha de Nacimiento</div><div class="font-semibold text-white mt-1">' + escapeHtml(p.fechaNacimiento) + '</div></div><div class="sm:col-span-3"><div class="text-slate-400 text-[11px]">Lugar de Nacimiento</div><div class="font-semibold text-white mt-1">' + escapeHtml(p.lugarNacimiento) + '</div></div></div></section>' +
+            '<section class="card-dark p-5 sm:p-6"><h2 class="text-sm font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-indigo-400"></i> Residencia actual</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs"><div class="sm:col-span-2"><div class="text-slate-400 text-[11px]">Dirección</div><div class="font-semibold text-white mt-1">' + escapeHtml(p.direccion) + '</div></div><div><div class="text-slate-400 text-[11px]">Distrito</div><div class="font-semibold text-white mt-1">' + escapeHtml(p.distrito) + '</div></div><div><div class="text-slate-400 text-[11px]">Provincia</div><div class="font-semibold text-white mt-1">' + escapeHtml(p.provincia) + '</div></div></div></section>' +
+          '</div><div class="lg:col-span-4 space-y-6">' +
+            '<section class="card-dark p-5"><h2 class="text-sm font-bold text-white flex items-center gap-2 mb-3"><i data-lucide="mail" class="w-4 h-4 text-blue-400"></i> Correo Institucional</h2><div class="p-3 rounded-lg bg-[#090d16] border border-slate-800 text-xs"><div class="text-[10px] text-slate-400">Usuario</div><div class="font-mono font-semibold text-white mt-1 break-all">' + escapeHtml(p.correo) + '</div></div></section>' +
+            '<section class="card-dark p-5"><h2 class="text-sm font-bold text-white flex items-center gap-2 mb-4"><i data-lucide="graduation-cap" class="w-4 h-4 text-blue-400"></i> Datos académicos</h2><div class="space-y-3 text-xs"><div><div class="text-slate-400 text-[11px]">Fecha de Ingreso</div><div class="font-semibold text-white mt-0.5">' + escapeHtml(p.fechaIngreso) + '</div></div><div><div class="text-slate-400 text-[11px]">Modalidad de Ingreso</div><div class="font-semibold text-white mt-0.5">' + escapeHtml(p.modalidadIngreso) + '</div></div><div><div class="text-slate-400 text-[11px]">Sección</div><div class="font-semibold text-white mt-0.5">' + escapeHtml(p.seccion) + '</div></div><div><div class="text-slate-400 text-[11px]">Periodo Actual</div><div class="font-semibold text-white mt-0.5">' + escapeHtml(p.periodoActual) + '</div></div></div></section>' +
+            '<section class="card-dark p-5"><h2 class="text-sm font-bold text-white flex items-center gap-2 mb-4"><i data-lucide="school" class="w-4 h-4 text-blue-400"></i> Colegio de procedencia</h2><div class="space-y-3 text-xs"><div><div class="text-slate-400 text-[11px]">Nombre</div><div class="font-semibold text-white mt-0.5">' + escapeHtml(p.colegioProcedencia) + '</div></div><div class="grid grid-cols-2 gap-3"><div><div class="text-slate-400 text-[11px]">Egreso</div><div class="font-semibold text-white mt-0.5">' + escapeHtml(p.anioEgresoColegio) + '</div></div><div><div class="text-slate-400 text-[11px]">Ubicación</div><div class="font-semibold text-white mt-0.5">' + escapeHtml(p.ubicacionColegio) + '</div></div></div></div></section>' +
+          '</div></div>';
+      } else if (view === 'avance') {
+        const creditosRestantes = Math.max(0, stats.totalCarrera - stats.creditosAprobados);
+        main.innerHTML =
+          '<section class="space-y-6"><div class="card-dark p-5 sm:p-6"><h1 class="text-lg font-bold text-white">Avance Curricular</h1><p class="text-xs text-slate-400 mt-1">' + escapeHtml(appData.perfil.carrera) + '</p><div class="mt-6"><div class="flex items-center justify-between text-xs mb-2"><span class="text-slate-300 font-medium">Progreso total del plan de estudios</span><span class="font-bold text-white">' + stats.avancePct + '% (' + stats.creditosAprobados + ' / ' + stats.totalCarrera + ' créditos)</span></div><div class="w-full h-3.5 rounded-full bg-[#090d16] border border-slate-800 overflow-hidden"><div class="h-full bg-[#1d63ed] rounded-full" style="width: ' + stats.avancePct + '%"></div></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6"><div class="p-4 rounded-xl bg-[#090d16] border border-slate-800"><div class="text-[11px] text-slate-400">Créditos Aprobados</div><div class="text-2xl font-extrabold text-emerald-400 mt-1">' + stats.creditosAprobados + '</div></div><div class="p-4 rounded-xl bg-[#090d16] border border-slate-800"><div class="text-[11px] text-slate-400">Créditos en Curso</div><div class="text-2xl font-extrabold text-blue-400 mt-1">' + stats.creditosEnCurso + '</div></div><div class="p-4 rounded-xl bg-[#090d16] border border-slate-800"><div class="text-[11px] text-slate-400">Créditos Restantes</div><div class="text-2xl font-extrabold text-white mt-1">' + creditosRestantes + '</div></div><div class="p-4 rounded-xl bg-[#090d16] border border-slate-800"><div class="text-[11px] text-slate-400">Cursos Aprobados</div><div class="text-2xl font-extrabold text-emerald-400 mt-1">' + stats.totalCursosAprobados + '</div></div></div></div>' +
+          '<div class="card-dark p-5 sm:p-6"><h2 class="text-sm font-bold text-white mb-4">Cursos registrados en Pregrado</h2><div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-2.5 pr-3">Periodo</th><th class="py-2.5 px-3">Curso</th><th class="py-2.5 px-3 text-center">Créditos</th><th class="py-2.5 px-3">Modalidad</th><th class="py-2.5 pl-3 text-right">Estado / Nota</th></tr></thead><tbody class="divide-y divide-slate-800/70">' +
+          stats.cursosPregrado.map(function(c) { return '<tr class="hover:bg-slate-800/30"><td class="py-3 pr-3 text-slate-400 whitespace-nowrap">' + escapeHtml(c.periodo) + '</td><td class="py-3 px-3 font-semibold text-white">' + escapeHtml(c.codigo) + ' - ' + escapeHtml(c.nombre) + '</td><td class="py-3 px-3 text-center text-slate-300">' + Number(c.creditos).toFixed(2) + '</td><td class="py-3 px-3 text-slate-400">' + escapeHtml(c.modalidad || 'REGULAR') + '</td><td class="py-3 pl-3 text-right font-semibold">' + (c.nota === null ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300 border border-slate-700">En curso</span>' : '<span class="px-2.5 py-0.5 rounded-full text-[11px] ' + (Number(c.nota) >= 11 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400') + '">' + Number(c.nota).toFixed(2) + '</span>') + '</td></tr>'; }).join('') +
+          '</tbody></table></div></div></section>';
+      } else if (view === 'horario') {
+        const diasSemana = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+        main.innerHTML =
+          '<section class="card-dark p-5 sm:p-6"><div class="mb-6"><h1 class="text-lg font-bold text-white">Horario • ' + escapeHtml(appData.perfil.periodoActual) + '</h1><p class="text-xs text-slate-400 mt-1">Tus cursos del semestre vigente en un calendario semanal.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-6">' +
+          diasSemana.map(function(dia) {
+            const items = appData.horario.filter(function(h) { return h.dia.toLowerCase() === dia.toLowerCase(); });
+            return '<div class="rounded-xl bg-[#090d16] border border-slate-800 p-3 min-h-[140px] flex flex-col"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pb-2 mb-2 border-b border-slate-800 text-center">' + dia + '</div><div class="space-y-2 flex-1">' +
+              (items.length === 0 ? '<div class="text-[11px] text-slate-600 text-center pt-6">—</div>' : items.map(function(h) {
+                return '<div class="p-2.5 rounded-lg bg-rose-950/50 border border-rose-500/40 text-left"><div class="text-[11px] font-bold text-white leading-snug">' + escapeHtml(h.curso) + '</div><div class="text-[10px] text-rose-200 mt-1">' + escapeHtml(h.hora) + '</div><div class="text-[10px] text-slate-300 mt-0.5">' + escapeHtml(h.aula) + '</div>' + (h.grupo ? '<div class="text-[10px] text-slate-400">' + escapeHtml(h.modalidad || 'REGULAR') + ' • ' + escapeHtml(h.grupo) + '</div>' : '') + '</div>';
+              }).join('')) + '</div></div>';
+          }).join('') +
+          '</div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-3 pr-4">Día</th><th class="py-3 px-4">Horario</th><th class="py-3 px-4">Asignatura</th><th class="py-3 px-4">Aula / Lab</th><th class="py-3 pl-4">Docente</th></tr></thead><tbody class="divide-y divide-slate-800/70 text-xs">' +
+          appData.horario.map(function(h) { return '<tr class="hover:bg-slate-800/30 transition"><td class="py-3 pr-4 font-semibold text-blue-400 whitespace-nowrap">' + escapeHtml(h.dia) + '</td><td class="py-3 px-4 text-slate-300 whitespace-nowrap">' + escapeHtml(h.hora) + '</td><td class="py-3 px-4 font-semibold text-white">' + escapeHtml(h.curso) + '</td><td class="py-3 px-4 text-slate-300">' + escapeHtml(h.aula) + '</td><td class="py-3 pl-4 text-slate-400">' + escapeHtml(h.docente || 'No registrado') + '</td></tr>'; }).join('') +
+          '</tbody></table></div></section>';
+      } else if (view === 'inscripciones' || view === 'verano' || view === 'subsanacion') {
+        const textos = {
+          inscripciones: { titulo: 'Inscripciones', sub: 'Consulta el estado de inscripción del semestre académico.', msg: 'No existe carga académica disponible para nuevas inscripciones en el semestre actual.' },
+          verano: { titulo: 'Inscripciones a Curso de Verano', sub: 'Consulta la disponibilidad de cursos de verano.', msg: 'El plazo para inscribirse ha expirado.' },
+          subsanacion: { titulo: 'Subsanación', sub: 'Consulta el estado del trámite de subsanación.', msg: 'Trámite de subsanación no disponible.' }
+        };
+        const info = textos[view];
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6 space-y-5"><div><h1 class="text-lg font-bold text-white">' + info.titulo + '</h1><p class="text-xs text-slate-400 mt-1">' + info.sub + '</p></div><div class="p-4 rounded-xl bg-blue-950/40 border border-blue-500/30 flex items-start gap-3 text-xs text-blue-100"><i data-lucide="info" class="w-4 h-4 text-blue-400 mt-0.5 shrink-0"></i><div><p class="font-bold text-white">¡Información!</p><p class="mt-0.5">' + info.msg + '</p></div></div></section>';
+      } else if (view === 'pagos') {
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6"><div class="mb-6"><h1 class="text-lg font-bold text-white">Pagos</h1><p class="text-xs text-slate-400 mt-1">Consulta tus pagos registrados y comprobantes.</p></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-3 pr-3">N°</th><th class="py-3 px-3">Fecha</th><th class="py-3 px-3">N° de Recibo</th><th class="py-3 px-3">Concepto</th><th class="py-3 px-3 text-right">Importe</th><th class="py-3 pl-3 text-center">Estado</th></tr></thead><tbody class="divide-y divide-slate-800/70 text-xs">' +
+          appData.pagos.map(function(p, idx) { return '<tr class="hover:bg-slate-800/30 transition"><td class="py-3 pr-3 text-slate-400">' + (idx + 1) + '</td><td class="py-3 px-3 text-slate-300 whitespace-nowrap">' + escapeHtml(p.fecha) + '</td><td class="py-3 px-3 font-mono text-slate-300">' + escapeHtml(p.recibo || '—') + '</td><td class="py-3 px-3 font-semibold text-white">' + escapeHtml(p.concepto) + '</td><td class="py-3 px-3 text-right font-bold text-blue-400 whitespace-nowrap">' + escapeHtml(p.monto) + '</td><td class="py-3 pl-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ' + (p.estado === 'Pagado' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400') + '">' + escapeHtml(p.estado) + '</span></td></tr>'; }).join('') +
+          '</tbody></table></div></section>';
+      } else if (view === 'deudas') {
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6"><div class="mb-6"><h1 class="text-lg font-bold text-white">Deudas</h1><p class="text-xs text-slate-400 mt-1">Pregrado • Consulta el estado de tus deudas y pagos registrados.</p></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-3 pr-3">N°</th><th class="py-3 px-3">Detalle</th><th class="py-3 px-3 text-right">Importe</th><th class="py-3 pl-3 text-center">Deuda</th></tr></thead><tbody class="divide-y divide-slate-800/70 text-xs">' +
+          appData.deudas.map(function(d, idx) { return '<tr class="hover:bg-slate-800/30 transition"><td class="py-3 pr-3 text-slate-400">' + (idx + 1) + '</td><td class="py-3 px-3 font-medium text-white">' + escapeHtml(d.detalle) + '</td><td class="py-3 px-3 text-right font-semibold text-slate-200 whitespace-nowrap">' + Number(d.importe).toFixed(2) + '</td><td class="py-3 pl-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ' + (d.estado === 'Pagado' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400') + '">' + escapeHtml(d.estado) + '</span></td></tr>'; }).join('') +
+          '</tbody><tfoot><tr class="border-t border-slate-700 text-xs font-bold"><td colspan="2" class="pt-4 text-white">Total pendiente</td><td class="pt-4 text-right text-rose-400 text-sm">S/ ' + stats.totalDeudaPendiente.toFixed(2) + '</td><td></td></tr></tfoot></table></div></section>';
+      } else if (view === 'tutoria') {
+        const diasTut = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6 space-y-5"><div><h1 class="text-lg font-bold text-white">Asesoría / Tutoría</h1><p class="text-xs text-slate-400 mt-1">Consulta tu horario de tutoría académica.</p></div><div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr class="border-b border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-3 px-4 text-left bg-[#090d16]">Campo</th>' + diasTut.map(function(d) { return '<th class="py-3 px-4">' + d + '</th>'; }).join('') + '</tr></thead><tbody class="divide-y divide-slate-800/70"><tr><td class="py-3.5 px-4 text-left font-bold text-slate-300 bg-[#090d16]">HORA</td>' + diasTut.map(function(d) { const f = appData.tutoria.find(function(t) { return t.dia.toLowerCase() === d.toLowerCase(); }); return '<td class="py-3.5 px-4 ' + (f ? 'text-blue-400 font-semibold' : 'text-slate-500') + '">' + (f ? escapeHtml(f.hora) : '—') + '</td>'; }).join('') + '</tr><tr><td class="py-3.5 px-4 text-left font-bold text-slate-300 bg-[#090d16]">LUGAR</td>' + diasTut.map(function(d) { const f = appData.tutoria.find(function(t) { return t.dia.toLowerCase() === d.toLowerCase(); }); return '<td class="py-3.5 px-4 text-slate-400">' + (f && f.lugar !== 'No registrado' ? escapeHtml(f.lugar) : '—') + '</td>'; }).join('') + '</tr></tbody></table></div></section>';
+      } else if (view === 'comedor') {
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6 space-y-5"><div><h1 class="text-lg font-bold text-white">Comedor Universitario</h1><p class="text-xs text-slate-400 mt-1">Consulta tus postulaciones al comedor universitario.</p></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-3 pr-3">Año</th><th class="py-3 px-3">Ficha</th><th class="py-3 px-3">Clasificación</th><th class="py-3 px-3">Estado</th><th class="py-3 pl-3">Observación</th></tr></thead><tbody><tr><td colspan="5" class="py-8 text-center text-slate-400">Sin registros</td></tr></tbody></table></div></section>';
+      } else if (view === 'saludable') {
+        const us = appData.universidadSaludable;
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6 space-y-4"><div><h1 class="text-lg font-bold text-white">Universidad Saludable</h1><p class="text-xs text-slate-400 mt-1">' + escapeHtml(us.titulo) + '</p></div><div class="p-4 rounded-xl bg-[#090d16] border border-slate-800 text-xs text-slate-300 leading-relaxed">' + escapeHtml(us.descripcion) + '</div><div class="grid grid-cols-1 md:grid-cols-3 gap-4">' + (us.instructivos || []).map(function(inst) { return '<div class="p-4 rounded-xl bg-[#090d16] border border-slate-800"><div class="text-xs font-bold text-white">' + escapeHtml(inst.titulo) + '</div><p class="text-[11px] text-slate-400 mt-1">' + escapeHtml(inst.descripcion) + '</p></div>'; }).join('') + '<div class="p-4 rounded-xl bg-[#090d16] border border-slate-800"><div class="text-xs font-bold text-white">Video de Presentación</div><p class="text-[11px] text-slate-400 mt-1">' + escapeHtml(us.video || 'Rutina de ejercicios') + '</p></div></div></section>';
+      } else if (view === 'practicas') {
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6 space-y-5"><div><h1 class="text-lg font-bold text-white">Prácticas Pre Profesionales</h1><p class="text-xs text-slate-400 mt-1">Consulta tus cartas de presentación para prácticas.</p></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400 uppercase"><th class="py-3 pr-3">Empresa</th><th class="py-3 px-3">Representante</th><th class="py-3 px-3">RUC</th><th class="py-3 px-3">Estado</th><th class="py-3 pl-3">Observación</th></tr></thead><tbody><tr><td colspan="5" class="py-8 text-center text-slate-400">Sin registros</td></tr></tbody></table></div></section>';
+      } else if (view === 'variable') {
+        const ve = appData.variableEtnica;
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6 space-y-5"><div><h1 class="text-lg font-bold text-white">Variable Étnica</h1><p class="text-xs text-slate-400 mt-1">Consulta el registro del Formulario de Variable Étnica.</p></div><div class="p-4 rounded-xl bg-emerald-950/50 border border-emerald-500/30 flex items-center gap-3 text-xs"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i><div><div class="font-bold text-white">Formulario de Variable Étnica</div><div class="text-emerald-300 mt-0.5">' + escapeHtml(ve.estado) + '</div></div></div><div class="space-y-3">' + (ve.respuestas || []).map(function(r) { return '<div class="p-4 rounded-xl bg-[#090d16] border border-slate-800 text-xs"><div class="text-slate-400">' + escapeHtml(r.pregunta) + '</div><div class="font-bold text-white mt-1.5">' + escapeHtml(r.respuesta) + '</div></div>'; }).join('') + '</div></section>';
+      } else if (view === 'manual') {
+        main.innerHTML = '<section class="card-dark p-5 sm:p-6 space-y-4"><h1 class="text-lg font-bold text-white">Manual de Usuario</h1><p class="text-xs text-slate-400 leading-relaxed">Navega por las categorías del menú lateral para consultar tus datos personales, historial de notas con desglose por unidad, horarios, asistencias, pagos y deudas.</p></section>';
+      }
+
+      refreshIcons();
+    }
+// ===== ASISTENCIAS: todo dentro de la página, sin archivos =====
+// Fecha de inicio de clases por periodo (ajústalas a tu calendario real)
+const INICIO_PERIODOS = { '2026 - I': '01/04/2026', '2026 - II': '10/08/2026' };
+const DIAS_NUM = { DOMINGO: 0, LUNES: 1, MARTES: 2, MIERCOLES: 3, JUEVES: 4, VIERNES: 5, SABADO: 6 };
+
+function parseFechaES(txt) {
+  const m = String(txt || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;
+}
+
+function formatFechaES(d) {
+  return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+}
+
+function quitarTildes(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+}
+
+// Si el curso trae "asistencias", se usan tal cual.
+// Si no, se generan desde su "horarioCurso" (máx. 17 semanas desde el inicio, hasta hoy).
+function getAsistencias(c) {
+  if (Array.isArray(c.asistencias) && c.asistencias.length > 0) return c.asistencias;
+
+  const inicio = parseFechaES(INICIO_PERIODOS[c.periodo]);
+  const sesiones = Array.isArray(c.horarioCurso) ? c.horarioCurso : [];
+  if (!inicio || sesiones.length === 0) return [];
+
+  const dias = sesiones.map(function (s) { return DIAS_NUM[quitarTildes(s.dia)]; })
+                       .filter(function (n) { return n !== undefined; });
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const fin = new Date(inicio); fin.setDate(fin.getDate() + 16 * 7);
+
+  const fechas = [];
+  for (let d = new Date(inicio); d <= hoy && d <= fin; d.setDate(d.getDate() + 1)) {
+    if (dias.indexOf(d.getDay()) !== -1) fechas.push(new Date(d));
+  }
+  fechas.reverse(); // la más reciente arriba, como en tu captura
+  return fechas.map(function (f, i) {
+    return { numero: i + 1, fecha: formatFechaES(f), estado: 'Presente' };
+  });
+}
+
+function openAsistenciaModal(cursoIdx) {
+  const c = appData.cursos[cursoIdx];
+  if (!c) return;
+
+  const lista = getAsistencias(c);
+  const ausentes = lista.filter(function (a) { return String(a.estado).toLowerCase() === 'ausente'; }).length;
+  const presentes = lista.length - ausentes;
+  const pct = lista.length > 0 ? ((ausentes / lista.length) * 100).toFixed(2) + '%' : '0.00%';
+
+  const filas = lista.length === 0
+    ? '<div class="py-10 px-4 text-center text-xs text-slate-400">Aún no hay sesiones de clase registradas para este curso.</div>'
+    : lista.map(function (a) {
+        const ok = String(a.estado).toLowerCase() === 'presente';
+        return '<div class="grid grid-cols-12 items-center py-3 px-4 text-xs hover:bg-[#10265e] transition">' +
+          '<div class="col-span-2"><span class="w-6 h-6 rounded-full bg-[#1d63ed] text-white text-[10px] font-bold inline-flex items-center justify-center">' + escapeHtml(a.numero) + '</span></div>' +
+          '<div class="col-span-5 text-center text-slate-200 font-semibold">' + escapeHtml(a.fecha) + '</div>' +
+          '<div class="col-span-5 text-center"><span class="px-3.5 py-1 rounded-full text-[11px] font-bold text-white ' + (ok ? 'bg-emerald-600' : 'bg-red-600') + '">' + escapeHtml(a.estado) + '</span></div>' +
+        '</div>';
+      }).join('');
+
+  const banner =
+    '<div class="rounded-xl bg-[#5b1212] border border-rose-500/40 px-5 py-4 flex items-center justify-between">' +
+      '<div><div class="text-xs font-bold tracking-wider uppercase text-rose-200">% de inasistencia</div>' +
+      '<div class="text-[11px] text-rose-200/70 mt-0.5">' + lista.length + ' sesiones • ' + presentes + ' presentes • ' + ausentes + ' ausentes</div></div>' +
+      '<span class="text-3xl font-extrabold text-rose-400">' + pct + '</span>' +
+    '</div>';
+
+  const tabla =
+    '<div class="rounded-xl overflow-hidden border border-slate-800">' +
+      '<div class="grid grid-cols-12 bg-[#4631d6] text-white text-[11px] font-bold tracking-wider uppercase py-3 px-4"><div class="col-span-2">N°</div><div class="col-span-5 text-center">Fecha</div><div class="col-span-5 text-center">Asistió</div></div>' +
+      '<div class="max-h-[50vh] overflow-y-auto overscroll-contain divide-y divide-slate-800/80 bg-[#131b2e]">' + filas + '</div>' +
+    '</div>';
+
+  openModal(
+    '<div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-[#151d30]">' +
+      '<div><div class="text-[10px] font-semibold tracking-widest uppercase text-slate-400">ASISTENCIA • ' + escapeHtml(c.periodo) + '</div><h3 class="text-sm sm:text-base font-extrabold text-white mt-0.5">' + escapeHtml(c.nombre) + '</h3></div>' +
+      '<button type="button" onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>' +
+    '</div>' +
+    '<div class="p-5 sm:p-6 space-y-4">' + banner + tabla +
+      '<div class="flex justify-end"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">Cerrar</button></div>' +
+    '</div>',
+    'max-w-2xl'
+  );
+}
+    window.addEventListener('DOMContentLoaded', refreshIcons);
+  </script><script src="asistencias-fix.js"></script>
+</body>
+</html>
